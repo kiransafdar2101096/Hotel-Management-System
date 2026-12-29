@@ -5,6 +5,7 @@ Built with Laravel 13, MySQL, Blade, and plain HTML and CSS. It uses no JavaScri
 
 ## Features
 
+- Simple public landing page showing room types and starting prices
 - Admin login and logout with hashed passwords
 - Dashboard with room and booking totals and the latest bookings
 - Rooms: add, view, edit and delete

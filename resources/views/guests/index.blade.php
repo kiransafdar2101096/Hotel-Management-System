@@ -16,6 +16,7 @@
                     <th>Phone</th>
                     <th>Address</th>
                     <th class="number">Bookings</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -26,9 +27,10 @@
                         <td>{{ $guest->phone }}</td>
                         <td class="wrap">{{ $guest->address }}</td>
                         <td class="number">{{ $guest->bookings_count }}</td>
+                        <td><a class="icon-button" href="{{ route('guests.show', $guest) }}" title="View" aria-label="View {{ $guest->name }}">@include('partials.icon', ['name' => 'view'])</a></td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="empty">No guests yet. Add a guest before creating a booking.</td></tr>
+                    <tr><td colspan="6" class="empty">No guests yet. Add a guest before creating a booking.</td></tr>
                 @endforelse
             </tbody>
         </table>

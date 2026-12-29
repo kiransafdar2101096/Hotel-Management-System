@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Log in - {{ config('app.name') }}</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @include('partials.styles')
 </head>
 <body>
 <main class="login">
@@ -25,6 +25,7 @@
         </div>
         <button type="submit" class="button">Log in</button>
     </form>
+    <p class="login-back"><a href="{{ route('home') }}">Back to home page</a></p>
 </main>
 </body>
 </html>

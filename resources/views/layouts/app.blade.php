@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') - {{ config('app.name') }}</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @include('partials.styles')
 </head>
 <body>
 <div class="app">
@@ -12,10 +12,10 @@
         <a class="brand" href="{{ route('dashboard') }}">{{ config('app.name') }}</a>
 
         <nav class="nav" aria-label="Main">
-            <a href="{{ route('dashboard') }}" @class(['active' => request()->routeIs('dashboard')])>Dashboard</a>
-            <a href="{{ route('rooms.index') }}" @class(['active' => request()->routeIs('rooms.*')])>Rooms</a>
-            <a href="{{ route('guests.index') }}" @class(['active' => request()->routeIs('guests.*')])>Guests</a>
-            <a href="{{ route('bookings.index') }}" @class(['active' => request()->routeIs('bookings.*')])>Bookings</a>
+            <a href="{{ route('dashboard') }}" @class(['active' => request()->routeIs('dashboard')])>@include('partials.icon', ['name' => 'dashboard']) Dashboard</a>
+            <a href="{{ route('rooms.index') }}" @class(['active' => request()->routeIs('rooms.*')])>@include('partials.icon', ['name' => 'room']) Rooms</a>
+            <a href="{{ route('guests.index') }}" @class(['active' => request()->routeIs('guests.*')])>@include('partials.icon', ['name' => 'guest']) Guests</a>
+            <a href="{{ route('bookings.index') }}" @class(['active' => request()->routeIs('bookings.*')])>@include('partials.icon', ['name' => 'booking']) Bookings</a>
         </nav>
 
         <form class="logout" method="POST" action="{{ route('logout') }}">
